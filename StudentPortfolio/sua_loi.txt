@@ -1,0 +1,5 @@
+Danh sách lỗi HTML đã phát hiện và sửa:
+1. <h1>Giới thiệu</h2> -> Sai thẻ đóng, sửa thành <h1>Giới thiệu</h1>.
+2. <p>Tôi học HTML<p> -> Thiếu dấu / ở thẻ đóng, sửa thành <p>Tôi học HTML</p>.
+3. <img src="images/avatr.jpg"> -> Sai tên file và thiếu alt, sửa thành <img src="images/avatar.jpg" alt="Ảnh đại diện sinh viên">.
+4. <a href="educaton.html">Học tập</a> -> Sai tên file, sửa thành <a href="education.html">Học tập</a>.
