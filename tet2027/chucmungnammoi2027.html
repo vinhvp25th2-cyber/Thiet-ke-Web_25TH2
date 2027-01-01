@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2027</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1f0a2c 0%, #09030f 70%, #000000 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 32px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glow {
+            position: fixed;
+            width: 45vw;
+            height: 45vw;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.28;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 { background: #ff2a5f; top: -15%; left: -10%; }
+        .glow-2 { background: #ffb800; bottom: -15%; right: -10%; }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: min(92vw, 760px);
+            padding: 44px 32px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 100, 0.28);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(255, 215, 0, 0.06);
+            text-align: center;
+            animation: floatCard 5s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(255, 196, 0, 0.14);
+            border: 1px solid rgba(255, 208, 0, 0.45);
+            color: #ffd56b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fff3b0, #ffbf00, #ff5e7e, #ffd56b);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            line-height: 1.15;
+        }
+
+        @keyframes shine {
+            to { background-position: 250% center; }
+        }
+
+        .year {
+            font-size: clamp(3.8rem, 12vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin: 8px 0 18px;
+            color: #ffd54f;
+            text-shadow: 0 0 20px rgba(255, 200, 0, 0.7), 0 0 50px rgba(255, 60, 100, 0.5);
+            letter-spacing: 6px;
+        }
+
+        .wish {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: rgba(255, 245, 230, 0.92);
+            max-width: 560px;
+            margin: 0 auto 28px;
+            line-height: 1.65;
+            min-height: 54px;
+            transition: opacity 0.3s ease;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 520px;
+            margin: 0 auto 30px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 16px;
+            padding: 14px 8px;
+        }
+
+        .time-box .num {
+            display: block;
+            font-size: clamp(1.5rem, 4vw, 2.1rem);
+            font-weight: 800;
+            color: #ffe082;
+        }
+
+        .time-box .label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.72);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffbe0b, #ff006e);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(255, 0, 110, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffe599;
+            border: 1px solid rgba(255, 229, 153, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 32px 18px; }
+            .countdown { gap: 8px; }
+            .time-box { padding: 10px 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <canvas id="fireworks"></canvas>
+
+    <div class="card">
+        <div class="badge">✨ Happy New Year ✨</div>
+        <h1>CHÚC MỪNG NĂM MỚI</h1>
+        <div class="year">2027</div>
+
+        <p class="wish" id="wishText">
+            Chúc năm 2027 rực rỡ, vạn sự như ý, sức khỏe dồi dào, học tập và công việc luôn thăng hoa!
+        </p>
+
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <span class="num" id="days">00</span>
+                <span class="label">Ngày</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="hours">00</span>
+                <span class="label">Giờ</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="minutes">00</span>
+                <span class="label">Phút</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="seconds">00</span>
+                <span class="label">Giây</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn-primary" id="burstBtn">🎆 Bắn Pháo Hoa</button>
+            <button class="btn-secondary" id="wishBtn">💌 Đổi Lời Chúc</button>
+            <button class="btn-secondary" id="musicBtn">🎵 Bật Nhạc</button>
+        </div>
+
+        <div class="hint">Mẹo: Click bất kỳ đâu trên màn hình để bắn pháo hoa!</div>
+    </div>
+
+    <audio id="bgm" src="./nhac.mp3" loop preload="auto"></audio>
+
+    <script>
+        // --- 1. ĐẾM NGƯỢC ĐẾN 00:00 MÙNG 1 TẾT ÂM LỊCH 2027 (06/02/2027) ---
+        const targetTime = new Date('2027-02-06T00:00:00+07:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetTime - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML =
+                    '<div class="time-box" style="grid-column: span 4; padding: 18px;"><span class="num">🎉 Chúc Mừng Năm Mới Đinh Mùi 2027! 🎉</span></div>';
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(d).padStart(2, '0');
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- 2. ĐỔI LỜI CHÚC NGẪU NHIÊN ---
+        const wishes = [
+            "Chúc năm 2027 rực rỡ, vạn sự hanh thông, sức khỏe dồi dào, học tập và công việc luôn thăng hoa!",
+            "Năm mới 2027 chúc bạn tiền đầy túi, tình đầy tim, bug tự fix và deadline luôn qua nhẹ nhàng!",
+            "Kính chúc năm mới an khang thịnh vượng, bình an may mắn, mọi dự định đều thành công vượt mong đợi!",
+            "Tạm biệt 2026! Chào đón 2027 với thật nhiều năng lượng mới, niềm vui mới và những trải nghiệm tuyệt vời!"
+        ];
+        let wishIndex = 0;
+        const wishText = document.getElementById('wishText');
+        document.getElementById('wishBtn').addEventListener('click', () => {
+            wishText.style.opacity = 0;
+            setTimeout(() => {
+                wishIndex = (wishIndex + 1) % wishes.length;
+                wishText.textContent = wishes[wishIndex];
+                wishText.style.opacity = 1;
+            }, 250);
+        });
+
+        // --- 3. BẬT/TẮT NHẠC NỀN ---
+        const bgm = document.getElementById('bgm');
+        const musicBtn = document.getElementById('musicBtn');
+        musicBtn.addEventListener('click', () => {
+            if (bgm.paused) {
+                bgm.play().then(() => {
+                    musicBtn.textContent = '🔇 Tắt Nhạc';
+                }).catch(() => {
+                    alert('Không phát được nhạc! Kiểm tra lại tên file nhac.mp3 có nằm cùng thư mục không nhé.');
+                });
+            } else {
+                bgm.pause();
+                musicBtn.textContent = '🎵 Bật Nhạc';
+            }
+        });
+
+        // --- 4. HIỆU ỨNG PHÁO HOA CANVAS ---
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const colors = ['#ffd54f', '#ff5e7e', '#00f5d4', '#ff9f1c', '#b5179e', '#ffffff'];
+
+        function createFirework(x, y) {
+            const count = 65;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 5.5 + 1.8;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012,
+                    color,
+                    size: Math.random() * 2.6 + 1.2
+                });
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(9, 3, 15, 0.22)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.045;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        setInterval(() => {
+            createFirework(
+                Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+                Math.random() * canvas.height * 0.5 + canvas.height * 0.1
+            );
+        }, 1200);
+
+        window.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+
+        document.getElementById('burstBtn').addEventListener('click', () => {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * canvas.width * 0.7 + canvas.width * 0.15,
+                        Math.random() * canvas.height * 0.45 + canvas.height * 0.12
+                    );
+                }, i * 220);
+            }
+        });
+    </script>
+</body>
+</html>

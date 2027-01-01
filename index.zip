@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng HTML</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      text-align: center;
+    }
+    td {
+      border: 1px solid #000;
+      padding: 8px 14px;
+    }
+  </style>
+</head>
+<body>
+  <table>
+    <tr>
+      <td>a</td>
+      <td>b</td>
+      <td>c</td>
+      <td>d</td>
+    </tr>
+    <tr>
+      <td>e</td>
+      <td colspan="3">f</td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="2">g</td>
+      <td>h</td>
+      <td rowspan="2">i</td>
+    </tr>
+    <tr>
+      <td>j</td>
+    </tr>
+  </table>
+</body>
+</html>
