@@ -397,3 +397,175 @@ body { background-color: #ffe5ec; min-height: 100vh; overflow-x: hidden; }
     font-weight: bold; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
 }
 .toast.show { opacity: 1; }
+
+/* ================= TỐI ƯU CẢ MÁY TÍNH & ĐIỆN THOẠI ================= */
+button, .ing-btn, .act-btn, .bill, .hud-btn, .icon-btn, .btn-start-main {
+    touch-action: manipulation;
+}
+
+/* Tablet & điện thoại (<= 900px) */
+@media (max-width: 900px) {
+    /* Trang chủ */
+    .home-header {
+        padding: 12px 14px;
+        gap: 8px;
+    }
+    .brand-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+    .icon-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    .home-grid {
+        display: flex;
+        flex-direction: column;
+        padding: 10px 14px 28px 14px;
+        gap: 14px;
+    }
+    .home-center {
+        order: -1;
+        width: 100%;
+    }
+    .hero-meow-svg {
+        width: 96px;
+        height: 104px;
+    }
+    .hero-title {
+        font-size: 30px;
+    }
+    .hero-subtitle {
+        font-size: 13.5px;
+        margin: 6px 0 14px 0;
+    }
+    .player-name-box input {
+        width: 100%;
+        max-width: 260px;
+    }
+    .btn-start-main {
+        width: 100%;
+        max-width: 280px;
+        padding: 14px 24px;
+        font-size: 20px;
+    }
+    .home-panel {
+        width: 100%;
+    }
+
+    /* Thanh HUD */
+    .hud-bar {
+        padding: 8px 10px;
+        font-size: 12px;
+        justify-content: center;
+        gap: 6px;
+    }
+    .hud-btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+    }
+
+    /* Khu vực khách hàng */
+    .customer-stage {
+        min-height: 245px;
+    }
+    .customers-queue {
+        padding: 0 6px;
+        gap: 4px;
+    }
+    .customer-slot {
+        width: 32%;
+        min-height: 185px;
+    }
+    .speech-bubble {
+        min-width: 102px;
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+    .speech-bubble small {
+        font-size: 9.5px;
+    }
+    .person-svg {
+        width: 78px;
+        height: 115px;
+    }
+
+    /* Quầy pha chế */
+    .counter-top {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px 12px;
+    }
+    .station {
+        padding: 8px;
+    }
+    .ingredient-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+    .ing-btn {
+        font-size: 11.5px;
+        padding: 9px 4px;
+    }
+    .cup-station {
+        order: -1;
+    }
+    .counter-front {
+        padding: 8px 12px 12px 12px;
+    }
+    .drawer-inside.open {
+        max-height: 240px;
+    }
+    .change-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+    }
+    .bill {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    /* Chợ / Modal / Điện thoại / Live chat */
+    .market-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .modal-box {
+        padding: 14px;
+        max-height: 88vh;
+        overflow-y: auto;
+    }
+    .live-chat-box {
+        right: 10px;
+        left: 10px;
+        bottom: 12px;
+        width: auto;
+    }
+    .phone-frame {
+        width: 92vw;
+        height: 78vh;
+    }
+}
+
+/* Điện thoại màn hình nhỏ (<= 480px) */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 26px;
+    }
+    .ingredient-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .speech-bubble {
+        min-width: 92px;
+        font-size: 9.5px;
+    }
+    .person-svg {
+        width: 70px;
+        height: 104px;
+    }
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+}
