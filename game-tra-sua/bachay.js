@@ -26,11 +26,32 @@ if (FIREBASE_READY) {
         console.warn('Khởi tạo Firebase chưa hoàn tất:', e);
     }
 }
-/* ================= TRÒ CHƠI TIỆM TRÀ SỮA MEOW ================= */
-const CUSTOMER_NAMES = [
-    'Việt Anh', 'Minh Thư', 'Gia Huy', 'Bảo Trâm', 'Hoàng Nam',
-    'Khánh Vy', 'Tuấn Kiệt', 'Ngọc Hân', 'Đức Anh', 'Phương Nhi'
+
+/* ================= MỞ RỘNG 1.225+ TÊN KHÁCH HÀNG ================= */
+const CUSTOMER_MIDDLE_NAMES = [
+    'Minh', 'Gia', 'Bảo', 'Hoàng', 'Khánh', 'Tuấn', 'Ngọc', 'Đức', 'Phương', 'Việt',
+    'Anh', 'Thanh', 'Thùy', 'Hải', 'Quốc', 'Trung', 'Thu', 'Hồng', 'Kim', 'Mỹ',
+    'Thảo', 'Xuân', 'Hữu', 'Chí', 'Công', 'Nhật', 'Tâm', 'Phúc', 'Duy', 'Thiên',
+    'Văn', 'Thị', 'Quang', 'Đình', 'Tiến'
 ];
+
+const CUSTOMER_FIRST_NAMES = [
+    'Anh', 'Thư', 'Huy', 'Trâm', 'Nam', 'Vy', 'Kiệt', 'Hân', 'Nhi', 'Linh',
+    'Trang', 'Quân', 'Long', 'Dũng', 'Hương', 'Lan', 'Mai', 'Cúc', 'Trúc', 'Tú',
+    'Tài', 'Lộc', 'Phát', 'Đạt', 'Khoa', 'Khôi', 'Ngân', 'Yến', 'Châu', 'Bình',
+    'An', 'Khang', 'Thịnh', 'Vũ', 'Sơn'
+];
+
+const CUSTOMER_NAMES = [];
+for (const mid of CUSTOMER_MIDDLE_NAMES) {
+    for (const first of CUSTOMER_FIRST_NAMES) {
+        if (mid !== first) {
+            CUSTOMER_NAMES.push(`${mid} ${first}`);
+        }
+    }
+}
+
+/* ================= TRÒ CHƠI TIỆM TRÀ SỮA MEOW ================= */
 const SHIRT_COLORS = ['#fb7185', '#60a5fa', '#34d399', '#fbbf24', '#a78bfa', '#f97316'];
 const HAIR_COLORS = ['#1f2937', '#3f2718', '#5c3d1e', '#111827'];
 const BILL_VALUES = [500000, 100000, 50000, 20000, 10000, 5000];
@@ -306,6 +327,42 @@ function selectSavedAccount(provider, name) {
     showToast(`🛡️ Đã đăng nhập ${provider}: ${state.playerName} (Ngày ${state.day})`);
 }
 
+/* Pop-up nhập tên tài khoản Facebook màu kem/nâu đồng bộ */
+function openFbCustomLogin(onSuccess) {
+    const modal = document.getElementById('fbCustomModal');
+    const input = document.getElementById('fbCustomNameInput');
+    const confirmBtn = document.getElementById('fbCustomConfirmBtn');
+    const cancelBtn = document.getElementById('fbCustomCancelBtn');
+    if (!modal || !input || !confirmBtn || !cancelBtn) return;
+
+    input.value = '';
+    input.style.borderColor = '#c89d7c';
+    modal.style.display = 'flex';
+    setTimeout(() => input.focus(), 50);
+
+    const close = () => {
+        modal.style.display = 'none';
+    };
+
+    const submit = () => {
+        const name = input.value.trim();
+        if (!name) {
+            input.style.borderColor = '#e53935';
+            input.placeholder = 'Bạn chưa nhập tên nè!';
+            return;
+        }
+        close();
+        if (typeof onSuccess === 'function') onSuccess(name);
+    };
+
+    confirmBtn.onclick = submit;
+    cancelBtn.onclick = close;
+    input.onkeydown = (e) => {
+        if (e.key === 'Enter') submit();
+        if (e.key === 'Escape') close();
+    };
+}
+
 async function addNewAccountFromPicker() {
     const provider = activePickerProvider;
     closeAccountPicker();
@@ -339,9 +396,10 @@ async function addNewAccountFromPicker() {
         }
     }
 
-    const name = (prompt(`Nhập tên tài khoản ${provider} muốn thêm / đăng nhập:`) || '').trim();
-    if (!name) return;
-    selectSavedAccount(provider, name);
+    // Thay hộp thoại prompt() đen bằng pop-up màu kem/nâu đồng bộ
+    openFbCustomLogin((name) => {
+        selectSavedAccount(provider, name);
+    });
 }
 
 async function loginAs(provider) {
