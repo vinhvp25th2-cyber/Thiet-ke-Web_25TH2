@@ -1,11 +1,12 @@
-/* ================= KẾT NỐI FIREBASE (TÙY CHỌN) ================= */
+/* ================= KẾT NỐI FIREBASE ================= */
 const firebaseConfig = {
-    apiKey: "DAN_CUA_BAN_VAO_DAY",
-    authDomain: "DAN_CUA_BAN_VAO_DAY",
-    projectId: "DAN_CUA_BAN_VAO_DAY",
-    storageBucket: "DAN_CUA_BAN_VAO_DAY",
-    messagingSenderId: "DAN_CUA_BAN_VAO_DAY",
-    appId: "DAN_CUA_BAN_VAO_DAY"
+    apiKey: "AIzaSyBeNJ_Ot_-pGM8y6goms67asgJsrDzbnmk",
+    authDomain: "tiem-tra-sua-meow.firebaseapp.com",
+    projectId: "tiem-tra-sua-meow",
+    storageBucket: "tiem-tra-sua-meow.firebasestorage.app",
+    messagingSenderId: "341196279160",
+    appId: "1:341196279160:web:09c1530f1213eb69e40c8d",
+    measurementId: "G-2TDFZ2X7D9"
 };
 
 let auth = null;
@@ -25,7 +26,6 @@ if (FIREBASE_READY) {
         console.warn('Khởi tạo Firebase chưa hoàn tất:', e);
     }
 }
-
 /* ================= TRÒ CHƠI TIỆM TRÀ SỮA MEOW ================= */
 const CUSTOMER_NAMES = [
     'Việt Anh', 'Minh Thư', 'Gia Huy', 'Bảo Trâm', 'Hoàng Nam',
