@@ -168,7 +168,7 @@ button, .ing-btn, .act-btn, .bill, .hud-btn, .icon-btn, .btn-start-main, .auth-b
 }
 .btn-start-main:active { transform: translateY(4px); box-shadow: 0 3px 0 #4a2e19; }
 
-/* ================= BẢNG XẾP HẠNG MỚI ================= */
+/* ================= BẢNG XẾP HẠNG ================= */
 .leaderboard-list { max-height: 360px; overflow-y: auto; padding-right: 4px; }
 .rank-item {
     display: flex;
